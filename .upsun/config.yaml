@@ -1,0 +1,29 @@
+# Upsun configuration, generated using AI at: 2025-10-04T23:44:59+02:00
+# AI can make mistakes. Please modify this file to suit your needs.
+applications:
+  redlib:
+    type: rust:1
+    build:
+      flavor: none
+    hooks:
+      build: |
+        set -ex
+        cargo build --release
+    web:
+      commands:
+        start: ./target/release/redlib
+      locations:
+        /:
+          root: static
+          passthru: true
+          index: [index.html]
+          allow: true
+          expires: 1h
+    mounts:
+      static/uploads:
+        source: storage
+
+routes:
+  https://{default}/:
+    type: upstream
+    upstream: redlib:http
