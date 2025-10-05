@@ -13,7 +13,7 @@ applications:
       commands:
         start: ./target/release/redlib
       variables:
-        IPV4_ONLY: "true"
+        IPV4_ONLY: true
       locations:
         /:
           root: static
