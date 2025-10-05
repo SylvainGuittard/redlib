@@ -7,7 +7,7 @@ applications:
         cargo build --release
     web:
       commands:
-        start: ./target/release/redlib
+        start: ./target/release/redlib --address 0.0.0.0
       locations:
         /:
           passthru: true
