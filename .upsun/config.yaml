@@ -11,7 +11,9 @@ applications:
         cargo build --release
     web:
       commands:
-        start: ./target/release/redlib --address 0.0.0.0
+        start: ./target/release/redlib
+      variables:
+        IPV4_ONLY: "true"
       locations:
         /:
           root: static
