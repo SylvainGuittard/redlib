@@ -1,29 +1,63 @@
-# Upsun configuration, generated using AI at: 2025-10-04T23:44:59+02:00
-# AI can make mistakes. Please modify this file to suit your needs.
+# Upsun configuration for Redlib
 applications:
   redlib:
     type: rust:1
-    build:
-      flavor: none
     hooks:
       build: |
-        set -ex
         cargo build --release
     web:
       commands:
         start: ./target/release/redlib
-      variables:
-        IPV4_ONLY: true
       locations:
         /:
-          root: static
           passthru: true
-          index: [index.html]
+        /style.css:
           allow: true
-          expires: 1h
-    mounts:
-      static/uploads:
-        source: storage
+          expires: 1d
+        /favicon.ico:
+          allow: true
+          expires: 1d
+        /logo.png:
+          allow: true
+          expires: 1d
+        /Inter.var.woff2:
+          allow: true
+          expires: 1d
+        /apple-touch-icon.png:
+          allow: true
+          expires: 1d
+        /opensearch.xml:
+          allow: true
+          expires: 1d
+        /manifest.json:
+          allow: true
+          expires: 1d
+        /robots.txt:
+          allow: true
+          expires: 1d
+        /touch-icon-iphone.png:
+          allow: true
+          expires: 1d
+        /playHLSVideo.js:
+          allow: true
+          expires: 1d
+        /hls.min.js:
+          allow: true
+          expires: 1d
+        /highlighted.js:
+          allow: true
+          expires: 1d
+        /check_update.js:
+          allow: true
+          expires: 1d
+        /copy.js:
+          allow: true
+          expires: 1d
+    variables:
+      env:
+        REDLIB_DEFAULT_THEME: "dark"
+        REDLIB_DEFAULT_WIDE: "on"
+        REDLIB_SFW_ONLY: "off"
 
 routes:
   https://{default}/:
