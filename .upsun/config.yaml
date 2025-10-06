@@ -5,6 +5,7 @@ applications:
     hooks:
       build: |
         cargo build --release
+    container_profile: HIGH_MEMORY
     web:
       commands:
         start: ./target/release/redlib --address 0.0.0.0
